@@ -12,7 +12,7 @@ A 3D X-ray of the human body that you can turn, slice and peel layer by layer. I
 | Android | Open in Chrome, ⋮ menu, Install app |
 | Windows | Open in Edge or Chrome, click the install icon in the address bar |
 
-After it has been opened once online, the 3D films work without internet. Real films are kept after you have viewed them once.
+After it has been opened once online, the app works without internet.
 
 ## What is inside
 
@@ -50,6 +50,6 @@ Every change to `main` is published automatically by GitHub Actions.
 ## Sources and licence
 
 - 3D model: [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) (Gauthier Kervyn, Marcin Zielinski), CC BY-SA 4.0, based on *BodyParts3D, © The Database Center for Life Science*, CC BY-SA 2.1 Japan. Changes: meshes closed into solids, tissue values added, and abnormal cases built.
-- Real films: Wikimedia Commons. Each film names its author and licence in the app and links to its page.
+- Real films: Wikimedia Commons, resized copies in `public/filem` (made by `tools/filem.mjs`). Each film names its author and licence in the app and links to its page.
 
 This project is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
