@@ -1,0 +1,7 @@
+X-Ray 3D is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+3D models adapted from Z-Anatomy (Gauthier Kervyn, Marcin Zielinski), CC BY-SA 4.0, https://github.com/Z-Anatomy/Models-of-human-anatomy
+which is derived from "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan".
+Structure descriptions adapted from Wikipedia contributors (CC BY-SA) via Z-Anatomy.
+Changes are listed in README.md. Third-party npm packages keep their own licences.

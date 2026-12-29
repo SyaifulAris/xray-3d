@@ -1,0 +1,46 @@
+name: Bina dan terbitkan
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+    inputs:
+      bina_semula: { description: 'Bina semula data 3D', type: boolean, default: false }
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: terbit, cancel-in-progress: false }
+env:
+  ANATOMI: 10fd3551eb2c20bbc5a1a6af6607b16c00557d6f
+jobs:
+  bina:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - id: cek
+        run: |
+          H=$(cat tools/01_buka.mjs tools/02_bina.py tools/03_mampat.mjs | sha256sum | cut -c1-16)
+          echo "h=$H" >> "$GITHUB_OUTPUT"
+          if [ "$(cat public/data/versi.txt 2>/dev/null)" = "$H" ] && [ "${{ inputs.bina_semula }}" != "true" ]; then echo "perlu=0" >> "$GITHUB_OUTPUT"; else echo "perlu=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.cek.outputs.perlu == '1'
+        uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Bina data 3D daripada model Anatomy 3D
+        if: steps.cek.outputs.perlu == '1'
+        run: |
+          pip install -q fast_simplification==0.2.0 manifold3d==4.0.0 networkx==3.7 numpy==2.5.3 rtree==1.4.1 scikit-image==0.26.0 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.6 
+          mkdir -p /tmp/a && cd /tmp/a && git init -q && git fetch -q --depth 1 https://github.com/SyaifulAris/anatomi-3d $ANATOMI && git checkout -q FETCH_HEAD && cd "$GITHUB_WORKSPACE"
+          node tools/01_buka.mjs /tmp/a/public/data /tmp/raw
+          python tools/02_bina.py /tmp/a/public/data/atlas.json /tmp/raw /tmp/x
+          node tools/03_mampat.mjs /tmp/x public/data
+          echo "${{ steps.cek.outputs.h }}" > public/data/versi.txt
+      - name: Simpan data yang dibina ke dalam repo
+        if: steps.cek.outputs.perlu == '1'
+        run: |
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f public/data && git commit -qm 'Data 3D dibina' && git pull -q --rebase && git push -q
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: p
+        uses: actions/deploy-pages@v4
