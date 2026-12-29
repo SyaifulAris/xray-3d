@@ -39,6 +39,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f public/data && git commit -qm 'Data 3D dibina' && git pull -q --rebase && git push -q
+      - name: Simpan salinan filem sebenar berlesen terbuka
+        run: |
+          node tools/filem.mjs
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f public/filem && (git diff --cached --quiet || (git commit -qm 'Filem sebenar daripada Wikimedia Commons' && git pull -q --rebase && git push -q))
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
